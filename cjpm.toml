@@ -1,0 +1,13 @@
+[dependencies]
+
+[package]
+  cjc-version = "0.55.3"
+  compile-option = ""
+  description = "compare versions"
+  link-option = ""
+  name = "compareVersions"
+  output-type = "executable"
+  src-dir = ""
+  target-dir = ""
+  version = "0.1.0"
+  package-configuration = {}
