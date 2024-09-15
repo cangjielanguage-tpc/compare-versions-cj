@@ -12,4 +12,47 @@ public class UtilTest {
         @Expect(isWildcard("X"), true)
         @Expect(isWildcard("a"), false)
     }
+    @TestCase
+    func isNumberTest() {
+        @Expect(isInt("*"), false)
+        @Expect(isInt(""), false)
+        @Expect(isInt("123.45"), false)
+        @Expect(isInt("12.3"), false)
+
+        @Expect(isInt("-12"), true)
+        @Expect(isInt("0"), true)
+        @Expect(isInt("1"), true)
+        @Expect(isInt("123456"), true)
+        @Expect(isInt("1234567890"), true)
+    }
+
+    @TestCase
+    func compareStringsTest() {
+        @Expect(compareStrings("12","12"), 0)
+        @Expect(compareStrings("1","12"), -1)
+        @Expect(compareStrings("2","1"), 1)
+        @Expect(compareStrings("12123","12"), 1)
+
+        @Expect(compareStrings("a","b"), -1)
+        @Expect(compareStrings("z","a"), 1)
+        @Expect(compareStrings("a","a"), 0)
+
+        @Expect(compareStrings("beta-1","beta-0"), 1)
+        @Expect(compareStrings("rc-1","rc-2"), -1)
+    }
+    @TestCase
+    func compareSegmentsTest() {        
+        @Expect(compareSegments(["1","2"] ,["1","2"] ), 0)
+        @Expect(compareSegments(["1","2"] ,["1","1"] ), 1)
+        @Expect(compareSegments(["1","2"] ,["1","3"] ), -1)
+    }
+
+    @TestCase
+    func safeGetTest() {
+        let a :Array<String> = ["1","2"]
+        @Expect(safeGet(a,-1), "0")
+        @Expect(safeGet(a,0), "1")
+        @Expect(safeGet(a,1), "2")
+        @Expect(safeGet(a,2), "0")
+    }
 }

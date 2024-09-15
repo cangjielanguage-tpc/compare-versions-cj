@@ -11,13 +11,14 @@ import std.math.*
 
 let semver = Regex(
     "^[v^~<>=]*?(\\d+)(?:\\.([x*]|\\d+)(?:\\.([x*]|\\d+)(?:\\.([x*]|\\d+))?(?:-([\\da-z\\-]+(?:\\.[\\da-z\\-]+)*))?(?:\\+[\\da-z\\-]+(?:\\.[\\da-z\\-]+)*)?)?)?$"
+    ,RegexOption().ignoreCase()
 )
 
 func isWildcard(s: String): Bool {
     return s == '*' || s == 'x' || s == 'X';
 }
 
-func isNumber(s: String): Bool {
+func isInt(s: String): Bool {
     let res = Int.tryParse(s)
     if (res.isSome()) {
         return true
@@ -29,7 +30,7 @@ func compareStrings(a: String, b: String): Int {
     if (isWildcard(a) || isWildcard(b)) {
         return 0;
     }
-    if (isNumber(a) && isNumber(b)) {
+    if (isInt(a) && isInt(b)) {
         let ai = Int.parse(a)
         let bi = Int.parse(b)
         if (ai > bi) {
@@ -63,9 +64,9 @@ func compareSegments(a: Array<String>, b: Array<String>) {
 }
 
 func safeGet(arr:Array<String>,i:Int) :String {
-    if(arr.size>i){
-        return arr[i];
+    if(i<0 || i>=arr.size){
+        return "0"
     }
     
-    return "0";
+    return arr[i];
 }
