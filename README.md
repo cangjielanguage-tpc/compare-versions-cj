@@ -42,7 +42,8 @@
 
 ### 3.1 编译构建（Win/Linux/Mac）
 
-### 3.2 功能示例
+### 3.2 版本对比
+
 如果第一个版本更新，返回1，如果版本相同返回0,如果第二个版本更新返回-1。 下面是测试用例
 
 ```cangjie
@@ -53,10 +54,36 @@ compareVersions('10.0.0', '10.0.0'); //  0
 compareVersions('10.0.0', '11.1.1'); // -1
 ```
 
+### 3.3 版本号验证
+
+验证版本是否合法，返回Bool:
+
+```cangjie
+import compareVersions.validate
+
+validate('1.0.0-rc.1'); // true
+validate('1.0-rc.1');   // false
+validate('foo');        // false
+```
+
+### 3.4 严格的版本号验证
+
+根据 semver.org 的描述，严格验证版本号; 3个整数, 没有通配符, 没有0或者v前缀等:
+
+```js
+import compareVersions.validateStrict
+
+validateStrict('1.0.0');      // true
+validateStrict('1.0.0-rc.1'); // true
+validateStrict('1.0');        // false
+validateStrict('1.x');        // false
+validateStrict('v1.02');      // false
+```
+
 ## <img alt="" src="./doc/readme-image/readme-icon-contribute.png" style="display: inline-block;" width=3%/> 4 参与贡献
 
 本项目由梁竣峰实现并维护。技术支持和意见反馈请提Issue。
 
 本项目基于 MIT，欢迎给我们提交PR，欢迎参与任何形式的贡献。
 
-本项目commiter：[@XXX]()
+本项目commiter：[@梁竣峰](https://gitcode.com/nutuml)
