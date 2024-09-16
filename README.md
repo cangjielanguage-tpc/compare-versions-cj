@@ -70,7 +70,7 @@ validate('foo');        // false
 
 根据 semver.org 的描述，严格验证版本号; 3个整数, 没有通配符, 没有0或者v前缀等:
 
-```js
+```cangjie
 import compareVersions.validateStrict
 
 validateStrict('1.0.0');      // true
@@ -78,6 +78,27 @@ validateStrict('1.0.0-rc.1'); // true
 validateStrict('1.0');        // false
 validateStrict('1.x');        // false
 validateStrict('v1.02');      // false
+```
+
+### 3.5 版本号排序
+
+```cangjie
+import std.sort.*
+import compareVersions.versionComparator
+
+  let versions = [
+        '1.1.9',
+        '1.1.3',
+        '1.1.5'
+      ] 
+  versions.sortBy(comparator: versionComparator);
+    /*
+    [
+    '1.1.3',
+    '1.1.5',
+    '1.1.9'
+    ]
+    */
 ```
 
 ## <img alt="" src="./doc/readme-image/readme-icon-contribute.png" style="display: inline-block;" width=3%/> 4 参与贡献
