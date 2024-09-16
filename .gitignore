@@ -2,3 +2,5 @@ target/
 .vscode/
 .cache/
 *.macrocall
+cov_output/
+html_output/
