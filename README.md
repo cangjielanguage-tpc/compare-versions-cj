@@ -49,9 +49,23 @@
 ```cangjie
 import compareVersions.compareVersions
 
-compareVersions('11.1.1', '10.0.0'); //  1
-compareVersions('10.0.0', '10.0.0'); //  0
-compareVersions('10.0.0', '11.1.1'); // -1
+compareVersions('11.1.1', '10.0.0') //  1
+compareVersions('10.0.0', '10.0.0') //  0
+compareVersions('10.0.0', '11.1.1') // -1
+```
+
+### 3.3 更容易理解的版本对比
+
+ `compare` 函数是更好理解的比较方法:
+
+```cangjie
+import compareVersions.compare
+
+compare('10.1.8', '10.0.4', '>')  // true
+compare('10.0.1', '10.0.1', '=')  // true
+compare('10.1.1', '10.2.2', '<')  // true
+compare('10.1.1', '10.2.2', '<=') // true
+compare('10.1.1', '10.2.2', '>=') // false
 ```
 
 ### 3.3 版本号验证
