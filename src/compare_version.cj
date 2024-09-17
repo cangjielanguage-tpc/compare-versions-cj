@@ -6,7 +6,27 @@ package compareVersions
  * @returns Numeric value
  */
 func compareVersions(v1: String, v2: String): Int {
-    return compareSegments(v1.split('.'), v2.split('.'));
+    let n1 = validateAndParse(v1);
+    let n2 = validateAndParse(v2);
+
+    let p1 = n1.pop().getOrThrow()
+    let p2 = n2.pop().getOrThrow()
+
+    // validate numbers
+    let r = compareSegments(n1.toArray(), n2.toArray());
+    if (r != 0) {
+        return r
+    }
+
+    // validate pre release
+    if (p1.size>0 && p2.size>0) {
+        return compareSegments(p1.split('.'), p2.split('.'));
+    } else if (p1.size>0) {
+        return -1
+    } else if (p2.size>0) {
+        return 1
+    }
+    return 0
 }
 
 func versionComparator(v1: String, v2: String): Ordering {

@@ -3,6 +3,7 @@ package compareVersions
 import std.convert.Parsable
 import std.regex.*
 import std.math.*
+import std.collection.*
 
 /**
  * Allowed arithmetic operators
@@ -10,8 +11,8 @@ import std.math.*
 // type CompareOperator = '>' | '>=' | '=' | '<' | '<=' | '!=';
 
 let semver = Regex(
-    "^[v^~<>=]*?(\\d+)(?:\\.([x*]|\\d+)(?:\\.([x*]|\\d+)(?:\\.([x*]|\\d+))?(?:-([\\da-z\\-]+(?:\\.[\\da-z\\-]+)*))?(?:\\+[\\da-z\\-]+(?:\\.[\\da-z\\-]+)*)?)?)?$"
-    ,RegexOption().ignoreCase()
+    "^[v^~<>=]*?(\\d+)(?:\\.([x*]|\\d+)(?:\\.([x*]|\\d+)(?:\\.([x*]|\\d+))?(?:-([\\da-z\\-]+(?:\\.[\\da-z\\-]+)*))?(?:\\+[\\da-z\\-]+(?:\\.[\\da-z\\-]+)*)?)?)?$",
+    RegexOption().ignoreCase()
 )
 
 func isWildcard(s: String): Bool {
@@ -52,21 +53,53 @@ func compareStrings(a: String, b: String): Int {
 
 func compareSegments(a: Array<String>, b: Array<String>) {
     let maxSize = max(a.size, b.size)
-    var i=0;
-    while(i<maxSize){
-        let r = compareStrings(safeGet(a,i) , safeGet(b,i));
-        if (r != 0){
-            return r;  
-        } 
+    var i = 0;
+    while (i < maxSize) {
+        let r = compareStrings(safeGet(a, i), safeGet(b, i));
+        if (r != 0) {
+            return r;
+        }
         i++
     }
     return 0;
 }
 
-func safeGet(arr:Array<String>,i:Int) :String {
-    if(i<0 || i>=arr.size){
+func safeGet(arr: Array<String>, i: Int): String {
+    if (i < 0 || i >= arr.size || arr[i].size==0) {
         return "0"
     }
-    
+
     return arr[i];
+}
+
+func validateAndParse(version: String): ArrayList<String> {
+    let m = semver.matcher(version)
+
+    var matchData = m.find()
+    let arr = ArrayList<String>()
+    match (matchData) {
+        case Some(s) => if (s.groupNumber() > 0) {
+            for (i in 1..=s.groupNumber()) {
+                arr.append(s.matchStr(i))
+            }
+        }
+        case None => throw IllegalArgumentException('Invalid argument not valid semver ${version} received)')
+    }
+    // 不足5位需要补全
+    while(arr.size<5){
+        arr.append('')
+    }
+    return arr;
+}
+
+extend<T> ArrayList<T>{
+    func pop():Option<T>{
+        let idx = this.size -1
+        if(idx>=0){
+            let res = this.get(idx)
+            this.remove(idx)
+            return res
+        }
+        return Option<T>.None
+    }
 }
