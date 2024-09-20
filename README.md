@@ -11,9 +11,12 @@
 </p>
 
 ## <img alt="" src="./doc/readme-image/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 1 介绍
-
 ### 1.1 项目特性
-欢迎使用compare-versions4cj, 这是一个版本对比工具类，参考自compare-versions。
+欢迎使用compare-versions4cj, 这是一个版本对比工具类。
+仓颉原生版本对比工具类。已适配仓颉0.55.3 版本，无第三方依赖库
+
+API设计参考如下项目：
+https://www.npmjs.com/package/compare-versions
 
 ### 1.2 项目计划
 
