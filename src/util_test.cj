@@ -58,28 +58,6 @@ public class UtilTest {
         @Expect(safeGet(a,1), "2")
         @Expect(safeGet(a,2), "0")
     }
-    @TestCase
-    func regexTest() {
-        let semver = Regex(
-            "^[v^~<>=]*?(\\d+)(?:\\.([x*]|\\d+)(?:\\.([x*]|\\d+)(?:\\.([x*]|\\d+))?(?:-([\\da-z\\-]+(?:\\.[\\da-z\\-]+)*))?(?:\\+[\\da-z\\-]+(?:\\.[\\da-z\\-]+)*)?)?)?$",
-            RegexOption().ignoreCase()
-        )
-        let m = semver.matcher('1')
-
-        var matchData = m.find()
-        match (matchData) {
-            case Some(s) =>
-                println("groupNum : ${s.groupNumber()}")
-                if (s.groupNumber() > 0) {
-                    for (i in 1..=s.groupNumber()) {
-                        println("group[${i}] : ${s.matchStr(i)}")
-                        var pos = s.matchPosition(i)
-                        println("position : [${pos.start}, ${pos.end})")
-                    }
-                }
-            case None => ()
-        }
-    }
 
      @TestCase
     func validTest() {
