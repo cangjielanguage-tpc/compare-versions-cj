@@ -3,6 +3,8 @@ package compareVersions
 import std.unittest.*
 import std.unittest.testmacro.*
 import std.regex.*
+import std.collection.*
+
 
 @Test
 public class UtilTest {
@@ -78,4 +80,23 @@ public class UtilTest {
             case None => ()
         }
     }
+
+     @TestCase
+    func validTest() {
+        var ex =0
+        try{
+            validateAndParse("a")
+        }catch(e: IllegalArgumentException){
+            ex=1
+        }
+        @Expect(ex,1)
+    }
+
+     @TestCase
+    func popTest() {
+        let arr = ArrayList<String>()
+        @Expect(arr.pop(),Option<String>.None)
+    }
+
+    
 }
