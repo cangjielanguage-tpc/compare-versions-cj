@@ -1,5 +1,6 @@
 package compareVersions
 
+import std.regex.*
 /**
  * Match [npm semver](https://docs.npmjs.com/cli/v6/using-npm/semver) version range.
  *
@@ -14,32 +15,61 @@ package compareVersions
  * ```
  */
 func satisfies(version: String, range: String): Bool {
-  var iRange = regReplace(Regex("[><=]+)\\s+"), range)
-  
-  // if (iRange.includes('||')) {
-  //   return range.split('||').some((r) => satisfies(version, r));
-  // } else if (range.includes(' - ')) {
-  //   const [a, b] = range.split(' - ', 2);
-  //   return satisfies(version, `>=${a} <=${b}`);
-  // } else if (range.includes(' ')) {
-  //   return range
-  //     .trim()
-  //     .replace(/\s{2,}/g, ' ')
-  //     .split(' ')
-  //     .every((r) => satisfies(version, r));
-  // }
-  return true;
-}
- func regReplace(reg: Regex, str: String): String {        
-        var res = str
-        while(true){            
-            var r = reg.matcher(res)
-            match (r.find()) {
-                case Some(s) => if (s.groupNumber() > 0) {
-                    res= r.replace(s.matchStr(1),0)
-                }
-                case None => return res
+    var iRange = regReplace(Regex("([><=]+)\\s+"), range)
+    if (iRange.contains('||')) {
+        var arr = iRange.split('||',removeEmpty: true)
+        for (item in arr) {
+            if (satisfies(version, item)) {
+                return true
             }
         }
-        return res
+        return false
+    } else if (iRange.contains(" - ")) {
+        var arr = iRange.split(" - ", 2);
+        return satisfies(version, ">=${arr[0]} <=${arr[1]}");
+    } else if (iRange.contains(' ')) {
+        var arr = iRange.trimAscii().split(' ', removeEmpty:true)
+        for (item in arr) {
+            if (satisfies(version, item)) {
+                return true
+            }
+        }
+        return false
     }
+    // if no range operator then "="
+
+    let op = getOp(iRange)
+
+    // if gt/lt/eq then operator compare
+    if (op != '^' && op != '~') {
+        return compare(version, iRange, op);
+    }
+    return true;
+}
+
+private func getOp(range: String): String {
+    let regOp = Regex("^([<>=~^]+)")
+    var op: String = '='
+    let m = regOp.matcher(range)
+    match (m.find()) {
+        case Some(s) => if (s.groupNumber() > 0) {
+            op = s.matchStr(1)
+        }
+        case None => return op
+    }
+    return op
+}
+
+private func regReplace(reg: Regex, str: String): String {
+    var res = str
+    while (true) {
+        var r = reg.matcher(res)
+        match (r.find()) {
+            case Some(s) => if (s.groupNumber() > 0) {
+                res = r.replace(s.matchStr(1), 0)
+            }
+            case None => return res
+        }
+    }
+    return res
+}
