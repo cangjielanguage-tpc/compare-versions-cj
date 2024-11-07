@@ -12,11 +12,11 @@ public class SatisfiesTest {
     @TestCase
     func test1() {
         @Expect(true, satisfies('1.2.0', '>1.0.0'))
+        @Expect(false, satisfies('1.0.0', '~1.0.1'))
 
        
   
   /*
-      ['1.0.0', '~1.0.1', false],
       ['1.0.1', '~1.0.1', true],
       ['1.2.5', '~1.2.3', true],
       ['1.3.0', '~1.2.3', false],
