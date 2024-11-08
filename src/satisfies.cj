@@ -31,11 +31,11 @@ func satisfies(version: String, range: String): Bool {
     } else if (iRange.contains(' ')) {
         var arr = iRange.trimAscii().split(' ', removeEmpty: true)
         for (item in arr) {
-            if (satisfies(version, item)) {
-                return true
+            if (!satisfies(version, item)) {
+                return false
             }
         }
-        return false
+        return true
     }
     // if no range operator then "="
 
@@ -49,49 +49,58 @@ func satisfies(version: String, range: String): Bool {
     // else range of either "~" or "^" is assumed
     let va = validateAndParse(version);
     let ra = validateAndParse(range);
+    if(ra[1]==''){
+        ra[1]='x'
+    }
+    if(ra[2]==''){
+        ra[2]='x'
+    }
 
     // validate pre-release
 
-    if (ra.size >= 4) {
-        if (va.size < 4) {
+    if (ra[4] !='') {
+        if (va[4]=='') {
             return false
         }
-        if (compareSegments(va.toArray(), ra.toArray()) != 0) {
+        if (compareSegments(va.toArray().slice(0,3), ra.toArray().slice(0,3)) != 0) {
             return false
         }
-        if (compareSegments(va[3].split('.'), ra[3].split('.')) == -1) {
+        if (compareSegments(va[4].split('.'), ra[4].split('.')) == -1) {
             return false
         }
     }
-    
+
     // first non-zero number
-    var nonZero = firstNonZero(va) + 1;
+    var nonZero = firstNonZero(ra) + 1;
 
     // pointer to where segments can be >=
     var i = nonZero
-    if(op == '~'){
-        i=2
-    }  
+    if (op == '~') {
+        i = 2
+    }
 
     // before pointer must be equal
-    if (compareSegments(va.toArray().slice(0, i), ra.toArray().slice(0, i)) != 0){
-         return false;
+    if (compareSegments(va.toArray().slice(0, i), ra.toArray().slice(0, i)) != 0) {
+        return false;
     }
 
     // after pointer must be >=
-    if (compareSegments(va.toArray().slice(0,i), ra.toArray().slice(0,i)) == -1) {return false}
-     
+    if (compareSegments(va.toArray().slice(i, va.size - i), ra.toArray().slice(i, ra.size - i)) == -1) {
+        return false
+    }
+
     return true;
 }
-private func firstNonZero(arr:ArrayList<String>):Int{
-    var i=0
-    while(i<arr.size){
-        if(arr[i]!='0'){
+
+internal func firstNonZero(arr: ArrayList<String>): Int {
+    var i = 0
+    while (i < arr.size) {
+        if (arr[i] != '0') {
             return i
         }
         i++
     }
-    return i
+    return -1
 }
 
 private func getOp(range: String): String {

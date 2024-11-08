@@ -17,7 +17,7 @@ import std.regex.*
  */
 func validate(version: String): Bool {
     let vd = Regex("^[v\\d]")
-    return vd.matcher(version).allCount()>0 && semver.matcher(version).allCount()>0;
+    return vd.matcher(version).allCount() > 0 && semver.matcher(version).allCount() > 0;
 }
 
 /**
