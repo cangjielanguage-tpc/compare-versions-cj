@@ -15,12 +15,13 @@ let operatorResMap: HashMap<String, Array<Int>> = HashMap<String, Array<Int>>(
 )
 
 /**
+ * 使用指定的比较符进行版本对比，更好理解的版本对比
  * Compare [semver](https://semver.org/) version strings using the specified operator.
  *
- * @param v1 First version to compare
- * @param v2 Second version to compare
- * @param op Allowed arithmetic operator to use
- * @returns `true` if the comparison between the firstVersion and the secondVersion satisfies the operator, `false` otherwise.
+ * @param v1 第一个版本号 First version to compare
+ * @param v2 第二个版本号 Second version to compare
+ * @param op 对比符号 Allowed arithmetic operator to use
+ * @returns 如果两个版本的关系和对比符一致，返回`true`，否则返回`false`。 `true` if the comparison between the firstVersion and the secondVersion satisfies the operator, `false` otherwise.
  *
  * @example
  * ```
@@ -31,8 +32,7 @@ let operatorResMap: HashMap<String, Array<Int>> = HashMap<String, Array<Int>>(
  * compare('10.1.1', '10.2.2', '>='); // return false
  * ```
  */
-
-func compare(v1: String, v2: String, op: String){
+public func compare(v1: String, v2: String, op: String){
   // validate input operator
   assertValidOperator(op);
 
@@ -44,13 +44,13 @@ func compare(v1: String, v2: String, op: String){
 };
 
 
-func assertValidOperator(op: String) {
+protected func assertValidOperator(op: String) {
     if (!operatorResMap.contains(op)) {
         throw IllegalArgumentException("Invalid operator, expected one of ${join(operatorResMap.keys().toArray(),',')}");
     }
 }
 
-func join(arr: Array<String>, sperator: String): String {
+protected func join(arr: Array<String>, sperator: String): String {
     let sb: StringBuilder = StringBuilder();
     for (t in arr) {
         if (sb.size > 0) {

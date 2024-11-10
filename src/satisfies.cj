@@ -3,11 +3,12 @@ package compareVersions
 import std.regex.*
 import std.collection.ArrayList
 /**
+ * 版本范围匹配
  * Match [npm semver](https://docs.npmjs.com/cli/v6/using-npm/semver) version range.
  *
- * @param version Version number to match
- * @param range Range pattern for version
- * @returns `true` if the version number is within the range, `false` otherwise.
+ * @param version 要匹配的版本号。 Version number to match
+ * @param range 版本范围模式。Range pattern for version
+ * @returns 如果版本号在范围内返回`true`，否则返回`false`。 `true` if the version number is within the range, `false` otherwise.
  *
  * @example
  * ```

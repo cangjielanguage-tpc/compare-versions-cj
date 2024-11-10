@@ -1,11 +1,19 @@
 package compareVersions
 /**
+ * 版本号对比，如果第一个版本更新，返回1，如果版本相同返回0,如果第二个版本更新返回-1。 
  * Compare [semver](https://semver.org/) version strings to find greater, equal or lesser.
- * @param v1 - First version to compare
- * @param v2 - Second version to compare
- * @returns Numeric value
+ * @param v1 - 第一个版本号 First version to compare
+ * @param v2 - 第二个版本号 Second version to compare
+ * @returns 数字值 Numeric value
+ * 
+ * @example
+ * ```
+ * compareVersions('11.1.1', '10.0.0') //  1
+ * compareVersions('10.0.0', '10.0.0') //  0
+ * compareVersions('10.0.0', '11.1.1') // -1
+ * ```
  */
-func compareVersions(v1: String, v2: String): Int {
+public func compareVersions(v1: String, v2: String): Int {
     let n1 = validateAndParse(v1);
     let n2 = validateAndParse(v2);
 
@@ -28,8 +36,20 @@ func compareVersions(v1: String, v2: String): Int {
     }
     return 0
 }
-
-func versionComparator(v1: String, v2: String): Ordering {
+/**
+ * 版本号排序函数 
+ 
+ * @param v1 - 第一个版本号 First version to compare
+ * @param v2 - 第二个版本号 Second version to compare
+ * @returns Ordering 枚举
+ * 
+ * @example
+ * ```
+ * let versions = ['1.1.9','1.1.3','1.1.5'] 
+ * versions.sortBy(comparator: versionComparator); //排序后 ['1.1.3','1.1.5','1.1.9']
+ * ```
+ */
+public func versionComparator(v1: String, v2: String): Ordering {
     let res: Int = compareVersions(v1, v2)
     if (res > 0) {
         return Ordering.GT

@@ -3,26 +3,38 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v0.1.0-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v0.2.0-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.55.3-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjcov-0.0%25-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjcov-100.0%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/domain-HOS/Cloud-brightgreen" style="display: inline-block;" />
 </p>
 
-## <img alt="" src="./doc/readme-image/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 1 介绍
-### 1.1 项目特性
+## 介绍
+
 欢迎使用compare-versions4cj, 这是一个版本对比工具类。
-仓颉原生版本对比工具类。已适配仓颉0.55.3 版本，无第三方依赖库
+仓颉原生版本对比工具类。已适配仓颉0.55.3 版本，无第三方依赖库。
 
-API设计参考如下项目：
-https://www.npmjs.com/package/compare-versions
 
-### 1.2 项目计划
+### 项目特性
+API设计参考如下项目：https://www.npmjs.com/package/compare-versions
+- 版本对比
 
-## <img alt="" src="./doc/readme-image/readme-icon-framework.png" style="display: inline-block;" width=3%/> 2 架构
+- 版本号验证
 
-### 2.1 项目结构
+- 版本号排序
+
+- 版本号范围识别
+
+### 项目计划
+
+目前已完成代码及单元测试编写
+
+## 项目架构
+
+函数式工具类，直接使用相关函数即可
+
+### 源码目录
 
 ```shell
 .
@@ -31,21 +43,33 @@ https://www.npmjs.com/package/compare-versions
 ├── CHANGELOG
 ├── cjpm.toml
 ├── doc
+    ├── feature_api.md
     └── readme-image
-|
 └── src
     ├── compare_version.cj
-    ├── main.cj
-    └── util.cj
+    ├── compare.cj
+    ├── satisfies.cj
+    ├── util.cj
+    └── validate.cj
 ```
 
-### 2.2 接口说明
+### 接口说明
 
-## <img alt="" src="./doc/readme-image/readme-icon-compile.png" style="display: inline-block;" width=3%/> 3 使用说明
+主要类和函数接口说明，详见 [API](./doc/feature_api.md)
 
-### 3.1 编译构建（Win/Linux/Mac）
 
-### 3.2 版本对比
+## 使用说明
+### 编译构建
+
+编译命令如下：
+
+```shell
+cjpm update
+cjpm build
+```
+
+### 功能示例
+#### 1 版本对比
 
 如果第一个版本更新，返回1，如果版本相同返回0,如果第二个版本更新返回-1。 下面是测试用例
 
@@ -57,7 +81,7 @@ compareVersions('10.0.0', '10.0.0') //  0
 compareVersions('10.0.0', '11.1.1') // -1
 ```
 
-### 3.3 更容易理解的版本对比
+#### 2 更容易理解的版本对比
 
  `compare` 函数是更好理解的比较方法:
 
@@ -71,7 +95,7 @@ compare('10.1.1', '10.2.2', '<=') // true
 compare('10.1.1', '10.2.2', '>=') // false
 ```
 
-### 3.3 版本号验证
+#### 3 版本号验证
 
 验证版本是否合法，返回Bool:
 
@@ -83,7 +107,7 @@ validate('1.0-rc.1');   // false
 validate('foo');        // false
 ```
 
-### 3.4 严格的版本号验证
+#### 4 严格的版本号验证
 
 根据 semver.org 的描述，严格验证版本号; 3个整数, 没有通配符, 没有0或者v前缀等:
 
@@ -97,7 +121,7 @@ validateStrict('1.x');        // false
 validateStrict('v1.02');      // false
 ```
 
-### 3.5 版本号排序
+#### 5 版本号排序
 
 ```cangjie
 import std.sort.*
@@ -117,11 +141,21 @@ import compareVersions.versionComparator
     ]
     */
 ```
+#### 6 版本号范围判断
+```cangjie
+import compareVersions.satisfies
 
-## <img alt="" src="./doc/readme-image/readme-icon-contribute.png" style="display: inline-block;" width=3%/> 4 参与贡献
+satisfies('1.1.0', '^1.0.0'); // return true
+satisfies('1.1.0', '~1.0.0'); // return false  
+```
 
-本项目由梁竣峰实现并维护。技术支持和意见反馈请提Issue。
+## 约束与限制
 
-本项目基于 MIT，欢迎给我们提交PR，欢迎参与任何形式的贡献。
+纯仓颉工具类
 
-本项目commiter：[@梁竣峰](https://gitcode.com/nutuml)
+## 开源协议
+MIT License
+
+## 参与贡献
+
+欢迎给我们提交PR，欢迎给我们提交Issue，欢迎参与任何形式的贡献。
