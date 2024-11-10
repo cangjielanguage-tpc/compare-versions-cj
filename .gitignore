@@ -4,3 +4,4 @@ target/
 *.macrocall
 cov_output/
 html_output/
+cjpm.lock
