@@ -1,5 +1,5 @@
 <div align="center">
-<h1>compare-versions4cj</h1>
+<h1>compare-versions-cj</h1>
 </div>
 
 <p align="center">
@@ -12,7 +12,7 @@
 
 ## 介绍
 
-欢迎使用compare-versions4cj, 这是一个版本对比工具类。
+欢迎使用compare-versions-cj, 这是一个版本对比工具类。
 仓颉原生版本对比工具类。已适配仓颉0.55.3 版本，无第三方依赖库。
 
 
@@ -59,11 +59,11 @@ API设计参考如下项目：https://www.npmjs.com/package/compare-versions
 
 
 ## 使用说明
-### 通过源码方式引入 compare-versions4cj 依赖
-仓颉0.53.4以上版本：在项目的 cjpm.toml 中添加 dependencies 引入 compare-versions4cj 依赖：
+### 通过源码方式引入 compare-versions-cj 依赖
+仓颉0.53.4以上版本：在项目的 cjpm.toml 中添加 dependencies 引入 compare-versions-cj 依赖：
 ```
 [dependencies]
-  compareVersions = {git = "https://gitcode.com/Cangjie-TPC/compare-versions4cj.git", branch = "main", version = "0.2.0"}
+  compareVersions = {git = "https://gitcode.com/Cangjie-TPC/compare-versions-cj.git", branch = "main", version = "0.2.0"}
 ```
 更新依赖，运行cjpm update会自动下载依赖 compareVersions 项目到~/.cjpm目录下
 ```
