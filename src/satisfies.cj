@@ -109,8 +109,8 @@ private func getOp(range: String): String {
     var op: String = '='
     let m = regOp.matcher(range)
     match (m.find()) {
-        case Some(s) => if (s.groupNumber() > 0) {
-            op = s.matchStr(1)
+        case Some(s) => if (s.groupCount() > 0) {
+            op = s.matchString(1)
         }
         case None => return op
     }
@@ -122,8 +122,8 @@ private func regReplace(reg: Regex, str: String): String {
     while (true) {
         var r = reg.matcher(res)
         match (r.find()) {
-            case Some(s) => if (s.groupNumber() > 0) {
-                res = r.replace(s.matchStr(1), 0)
+            case Some(s) => if (s.groupCount() > 0) {
+                res = r.replace(s.matchString(1), 0)
             }
             case None => return res
         }
