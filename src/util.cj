@@ -12,7 +12,7 @@ import std.collection.*
 
 let semver = Regex(
     "^[v^~<>=]*?(\\d+)(?:\\.([x*]|\\d+)(?:\\.([x*]|\\d+)(?:\\.([x*]|\\d+))?(?:-([\\da-z\\-]+(?:\\.[\\da-z\\-]+)*))?(?:\\+[\\da-z\\-]+(?:\\.[\\da-z\\-]+)*)?)?)?$",
-    RegexOption().ignoreCase()
+    [RegexFlag.IgnoreCase]
 )
 
 func isWildcard(s: String): Bool {
@@ -78,16 +78,16 @@ func validateAndParse(version: String): ArrayList<String> {
     var matchData = m.find()
     let arr = ArrayList<String>()
     match (matchData) {
-        case Some(s) => if (s.groupNumber() > 0) {
-            for (i in 1..=s.groupNumber()) {
-                arr.append(s.matchStr(i))
+        case Some(s) => if (s.groupCount() > 0) {
+            for (i in 1..=s.groupCount()) {
+                arr.add(s.matchString(i))
             }
         }
         case None => throw IllegalArgumentException('Invalid argument not valid semver ${version} received)')
     }
     // 不足5位需要补全
     while(arr.size<5){
-        arr.append('')
+        arr.add('')
     }
     return arr;
 }
@@ -97,7 +97,7 @@ extend<T> ArrayList<T>{
         let idx = this.size -1
         if(idx>=0){
             let res = this.get(idx)
-            this.remove(idx)
+            this.remove(at: idx)
             return res
         }
         return Option<T>.None

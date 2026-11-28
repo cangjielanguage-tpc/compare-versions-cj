@@ -3,17 +3,16 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v0.2.0-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.55.3-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v1.0.0-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v1.2.0-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-100.0%25-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/state-孵化-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/domain-HOS/Cloud-brightgreen" style="display: inline-block;" />
 </p>
 
 ## 介绍
 
 欢迎使用compare-versions-cj, 这是一个版本对比工具类。
-仓颉原生版本对比工具类。已适配仓颉0.55.3 版本，无第三方依赖库。
+仓颉原生版本对比工具类。已适配仓颉 1.2.0 版本，无第三方依赖库。
 
 
 ### 项目特性
@@ -40,17 +39,23 @@ API设计参考如下项目：https://www.npmjs.com/package/compare-versions
 .
 ├── README.md
 ├── LICENSE
-├── CHANGELOG
+├── CHANGELOG.md
 ├── cjpm.toml
 ├── doc
-    ├── feature_api.md
-    └── readme-image
+│   ├── dev.md
+│   ├── feature_api.md
+│   └── readme-image
 └── src
-    ├── compare_version.cj
     ├── compare.cj
+    ├── compare_test.cj
+    ├── compare_version.cj
+    ├── compare_version_test.cj
     ├── satisfies.cj
+    ├── satisfies_test.cj
     ├── util.cj
-    └── validate.cj
+    ├── util_test.cj
+    ├── validate.cj
+    └── validate_test.cj
 ```
 
 ### 接口说明
@@ -59,11 +64,18 @@ API设计参考如下项目：https://www.npmjs.com/package/compare-versions
 
 
 ## 使用说明
+
+### 编译构建
+
+```shell
+cjpm build
+```
+
 ### 通过源码方式引入 compare-versions-cj 依赖
-仓颉0.53.4以上版本：在项目的 cjpm.toml 中添加 dependencies 引入 compare-versions-cj 依赖：
+在项目的 cjpm.toml 中添加 dependencies 引入 compare-versions-cj 依赖：
 ```
 [dependencies]
-  compareVersions = {git = "https://gitcode.com/Cangjie-TPC/compare-versions-cj.git", branch = "main", version = "0.2.0"}
+  compareVersions = {git = "https://gitcode.com/Cangjie-TPC/compare-versions-cj.git", branch = "main", version = "1.0.0"}
 ```
 更新依赖，运行cjpm update会自动下载依赖 compareVersions 项目到~/.cjpm目录下
 ```
@@ -153,7 +165,13 @@ satisfies('1.1.0', '~1.0.0'); // return false
 
 ## 约束与限制
 
-纯仓颉工具类
+纯仓颉工具类。
+
+在下述版本验证通过：
+
+| 编号 | 依赖构建工具 | 版本号 |
+|----|------------|--------|
+| 1  | **cjc**    | v1.2.0 |
 
 ## 开源协议
 MIT License
